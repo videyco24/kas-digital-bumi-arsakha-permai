@@ -8,10 +8,6 @@ Search, Bell, Menu, X, Upload, Check, Key, Info, RotateCcw, Clock, Sun, Moon
 import { startCloudSync, useCloudState, useSessionState, setSessionToken, getSessionToken, refreshCloudSync } from './cloudSync';
 import SyncStatusBadge from './SyncStatusBadge';
 import { api } from './api';
-import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
-import type { Actions } from "../../server/src/actions";
-
-const FIELDS = actionFields<typeof Actions>();
 
 // ==========================================
 // LOGO & SEAL COMPONENTS
@@ -2378,7 +2374,9 @@ export function App() {
             <div>
               <label className="block text-xs font-semibold text-neutral-700 mb-1.5">Nama Pengguna (Username)</label>
               <input
-                {...FIELDS.login.username}
+                name="username"
+                minLength={1}
+                maxLength={64}
                 type="text"
                 required
                 placeholder="pengguna"
@@ -2391,7 +2389,9 @@ export function App() {
             <div>
               <label className="block text-xs font-semibold text-neutral-700 mb-1.5">Kata Sandi (Password)</label>
               <input
-                {...FIELDS.login.password}
+                name="password"
+                minLength={1}
+                maxLength={128}
                 type="password"
                 required
                 placeholder="••••••••"

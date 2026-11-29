@@ -135,3 +135,11 @@
 .kas-app.dark .hero-card .text-neutral-500 { color: #15803d !important; }
 .kas-app.dark .hero-card .hero-pill .text-neutral-800 { color: #d6e7d9 !important; }
 .kas-app.dark .hero-card .hero-pill .text-neutral-400 { color: #71897a !important; }
+
+/* Pengganti gaya root dari SDK Muse: area aman perangkat (notch,
+   gesture bar) dan tinggi viewport. */
+.hatch-space-root {
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}

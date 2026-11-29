@@ -1,20 +1,49 @@
-// Typed RPC client. Types come straight from `server/src/actions.ts` — no
-// codegen. `createActionClient` returns a proxy that POSTs `{action, args}`
-// to `./actions` and returns the typed response.
-//
-// `import type { Actions }` is type-only by design: the client bundle never
-// pulls in any server runtime (bun:sqlite, file APIs, etc.). With
-// `verbatimModuleSyntax: true`, dropping `type` is a compile error.
+// Klien HTTP polos untuk API Vercel (/api/*). Antarmukanya sama persis
+// dengan action client lama (getState/saveState/login/logout) supaya
+// cloudSync.ts dan App.tsx tidak perlu berubah — hanya transportnya yang
+// diganti dari SDK Muse menjadi fetch biasa.
 
-import type { Actions } from "../../server/src/actions";
-import { createActionClient } from "@hatch/space-sdk/client";
+export interface PublicUser {
+  id: string;
+  username: string;
+  name: string;
+  role: string;
+}
 
-export const api = createActionClient<typeof Actions>();
+async function post<T>(path: string, args: unknown): Promise<T> {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(args ?? {}),
+  });
+  let data: unknown = null;
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
+  }
+  if (!res.ok) {
+    const message =
+      data &&
+      typeof data === "object" &&
+      "error" in data &&
+      typeof (data as { error?: unknown }).error === "string"
+        ? (data as { error: string }).error
+        : `Permintaan ${path} gagal (HTTP ${res.status}).`;
+    throw new Error(message);
+  }
+  return data as T;
+}
 
-// Re-exported for convenience so client code can do
-//
-//     import { api, type ApiResponse } from "./api";
-//     type Article = ApiResponse<typeof api, "listArticles">["articles"][number];
-//
-// They are also available directly from "@hatch/space-sdk/client".
-export type { ApiRequest, ApiResponse } from "@hatch/space-sdk/client";
+export const api = {
+  getState: (args: { token?: string }) =>
+    post<{ items: Record<string, unknown> }>("/api/getState", args),
+  saveState: (args: { items: Record<string, unknown>; token?: string }) =>
+    post<{ ok: true; saved: string[] }>("/api/saveState", args),
+  login: (args: { username: string; password: string }) =>
+    post<{ ok: boolean; user: PublicUser | null; token: string | null }>(
+      "/api/login",
+      args,
+    ),
+  logout: (args: { token?: string }) => post<{ ok: true }>("/api/logout", args),
+};
