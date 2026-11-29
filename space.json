@@ -1,8 +1,0 @@
-{
-  "runtime": "typescript",
-  "platformVersion": 31,
-  "entry": "client/dist/index.html",
-  "name": "Kas Digital Bumi Arsakha Permai",
-  "slug": "kas-digital-bumi-arsakha-permai",
-  "managedCronJobs": []
-}
