@@ -66,13 +66,13 @@ password default yang tercantum di bawah ini — **ganti semuanya**
 lewat menu pengguna setelah login pertama, sebelum aplikasi dibagikan
 ke siapa pun:
 
-- SuperAdmin — `superadmin` / `admin123`
-- Ketua — `cece` / `password123`
-- Sekretaris — `rahman` / `password123`
-- Bendahara — `yana` / `password123`
-- Petugas — `erus` / `password123`
-- Admin — `tina` / `password123`
-- Warga — `budi` / `password123` dan `dewi` / `password123`
+- SuperAdmin — `superadmin` / `******`
+- Ketua — `cece` / ``******``
+- Sekretaris — `rahman` / ``******``
+- Bendahara — `yana` / ``******``
+- Petugas — `erus` / ``******``
+- Admin — `tina` / ``******``
+- Warga — `budi` / ``******`` dan `dewi` / ``******``
 
 ## Data live & yang tidak disertakan
 
