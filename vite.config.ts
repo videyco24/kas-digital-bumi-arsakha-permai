@@ -8,7 +8,7 @@ import { defineConfig } from "vite";
 // sementara api/ berjalan sebagai Vercel Serverless Functions.
 export default defineConfig({
   root: "client",
-  publicDir: false,
+  publicDir: "public",
   plugins: [react(), tailwindcss()],
   build: {
     outDir: "../dist",

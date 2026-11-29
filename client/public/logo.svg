@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 5 190 132" fill="none">
+  <!-- Logo Perumahan Bumi Arsakha Permai (latar transparan).
+       Sama persis dengan logo yang dipakai aplikasi di halaman login dan PDF. -->
+  <circle cx="100" cy="90" r="65" fill="#F59E0B" opacity="0.95"/>
+  <path d="M 20,105 Q 100,75 180,105 C 140,115 60,115 20,105 Z" fill="#15803D"/>
+  <path d="M 15,120 Q 100,88 185,120 C 150,132 50,132 15,120 Z" fill="#166534"/>
+  <path d="M 30,102 L 70,68 L 110,102 V 132 H 30 Z" fill="#15803D" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M 60,92 L 100,58 L 140,92 V 128 H 60 Z" fill="#166534" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M 115,95 L 145,70 L 175,95 V 125 H 115 Z" fill="#15803D" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M 135,70 Q 155,30 165,10 Q 180,35 160,60 Z" fill="#22C55E"/>
+  <path d="M 150,55 Q 178,30 190,15 Q 195,40 168,62 Z" fill="#16A34A"/>
+</svg>
