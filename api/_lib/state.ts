@@ -8,8 +8,8 @@
 import { eq } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { z } from "zod";
-import { getDb } from "./db.ts";
-import * as schema from "./schema.ts";
+import { getDb } from "./db.js";
+import * as schema from "./schema.js";
 
 export const STATE_KEYS = [
   "users",

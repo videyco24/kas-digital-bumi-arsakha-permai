@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { seedIfEmpty } from "./_lib/state.ts";
+import { seedIfEmpty } from "./_lib/state.js";
 
 /**
  * POST /api/seedIfEmpty — mengisi data awal bawaan dari proyek asli

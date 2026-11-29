@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { z } from "zod";
-import { login } from "./_lib/state.ts";
+import { login } from "./_lib/state.js";
 
 const requestSchema = z.object({
   username: z.string().min(1).max(64),

@@ -1,6 +1,6 @@
 import { createClient } from "@libsql/client";
 import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
-import * as schema from "./schema.ts";
+import * as schema from "./schema.js";
 
 let db: LibSQLDatabase<typeof schema> | null = null;
 

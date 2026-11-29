@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { z } from "zod";
-import { saveState } from "./_lib/state.ts";
+import { saveState } from "./_lib/state.js";
 
 const requestSchema = z.object({
   items: z.record(z.string(), z.unknown()),

@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { z } from "zod";
-import { logout } from "./_lib/state.ts";
+import { logout } from "./_lib/state.js";
 
 const requestSchema = z.object({ token: z.string().max(256).optional() });
 
